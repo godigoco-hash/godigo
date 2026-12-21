@@ -16,8 +16,10 @@
 
 
 .trip-grid:has(.trip-card:only-child){grid-template-columns:minmax(0,1fr)}.trip-grid:has(.trip-card:only-child) .trip-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px 36px;align-items:start;border:1px solid var(--line);padding:22px;background:white}.trip-grid:has(.trip-card:only-child) .trip-card>img{grid-column:1;grid-row:1 / span 8;aspect-ratio:1.3;height:100%;max-height:520px;object-fit:cover}.trip-grid:has(.trip-card:only-child) .trip-card>:not(img){grid-column:2}.trip-grid:has(.trip-card:only-child) .trip-card h3{margin:0;font-size:clamp(2.3rem,4vw,3.7rem)}.trip-grid:has(.trip-card:only-child) .trip-card dl{margin:0}.trip-grid:has(.trip-card:only-child) .trip-card>br{display:none}.trip-grid:has(.trip-card:only-child) .trip-card button{justify-self:start}.trip-route{font-size:.9rem;color:var(--brand);font-weight:700;max-width:100%}.trip-detail .modal-content>.button{margin:6px 8px 6px 0}.dest-grid:has(.trip-dest){grid-template-columns:1fr 1fr 1fr;gap:24px}.dest-grid:has(.trip-dest) .dest-card{margin-top:0}.dest-grid:has(.trip-dest) .dest-card .photo{aspect-ratio:3/4}.dest-grid:has(.trip-dest) .dest-card:nth-child(2){margin-top:45px}.dest-grid:has(.trip-dest) .caption{align-items:flex-start}.dest-grid:has(.trip-dest) .caption span:not(.arrow){display:block;font-size:.8rem}.dest-grid:has(.trip-dest) .caption h3{font-size:clamp(1.9rem,3vw,2.8rem)}@media(max-width:760px){.trip-grid:has(.trip-card:only-child) .trip-card{display:block;padding:14px}.trip-grid:has(.trip-card:only-child) .trip-card>img{height:auto;max-height:none;margin-bottom:18px;aspect-ratio:1.3}.trip-grid:has(.trip-card:only-child) .trip-card dl{margin:14px 0}.trip-grid:has(.trip-card:only-child) .trip-card p{margin:10px 0}.trip-grid:has(.trip-card:only-child) .trip-card button{margin-top:14px}.dest-grid:has(.trip-dest){grid-template-columns:1fr 1fr;gap:18px}.dest-grid:has(.trip-dest) .trip-dest{grid-column:1/-1}.dest-grid:has(.trip-dest) .trip-dest .photo{aspect-ratio:1.5}.dest-grid:has(.trip-dest) .dest-card:nth-child(2){margin-top:0}}
+/* Chronological travel calendar */
+.trip-month{margin:30px 0 44px}.month-label{font:600 .85rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brand);border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:18px}.past-trips{margin-top:72px;padding-top:45px;border-top:1px solid var(--line)}.past-trips>h2{font-size:clamp(2.5rem,4vw,4rem);margin-bottom:16px}.past-trips>.muted{margin-bottom:30px}.route-notice{margin:18px 0;padding:14px 18px;background:var(--stone);color:var(--muted)}.dest-grid .trip-dest .photo img{height:100%;object-fit:cover}.dest-grid:has(.trip-dest) .dest-card:nth-child(3n+2){margin-top:45px}@media(max-width:760px){.dest-grid:has(.trip-dest) .trip-dest{grid-column:auto}.dest-grid:has(.trip-dest) .dest-card:nth-child(3n+2){margin-top:0}.dest-grid:has(.trip-dest) .trip-dest .photo{aspect-ratio:4/5}.dest-grid:has(.trip-dest) .caption h3{font-size:1.5rem}.past-trips{margin-top:42px}.trip-month{margin-bottom:30px}}@media(max-width:420px){.dest-grid:has(.trip-dest){grid-template-columns:1fr}.dest-grid:has(.trip-dest) .trip-dest .photo{aspect-ratio:1.4}}
 </style></head><body><a class="skip" href="#main">Ana içeriğe geç</a><header class="header"><div class="wrap header-inner"><a class="logo" href="#ana-sayfa" aria-label="GoDiGo ana sayfa"><img src="assets/logo.webp" alt="GoDiGo" loading="eager" decoding="async"></a><nav class="nav" id="navigation" aria-label="Ana navigasyon"><a href="#geziler">Geziler</a><a href="#kesfet">Keşfet</a><a href="#hakkimizda">Hakkımızda</a><a href="#deneyimler">Deneyimler</a><a href="#iletisim">İletişim</a></nav><a class="button " href="#iletisim">Bizimle İletişime Geç <span aria-hidden="true">↗</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menü"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header><main id="main"><span id="ana-sayfa"></span><section class="hero"><video muted loop playsinline preload="none" poster="assets/hero-poster.jpg" data-src="assets/hero.mp4" aria-hidden="true"></video><div class="wrap hero-content"><h1>Bir dahaki sefere,<br><em>sen de gel.</em></h1><p>Küçük gruplar, özenle tasarlanmış rotalar ve birlikte yaşanan gerçek deneyimler.</p><a class="button light" href="#geziler">Gezilerimizi Keşfet <span aria-hidden="true">↗</span></a></div><a class="scroll-label" href="#geziler">Keşfetmeye başla <span aria-hidden="true">↓</span></a><button class="video-toggle" aria-label="Videoyu oynat" type="button">▶</button></section>
-<section class="section" id="geziler"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Yaklaşan geziler</div><h2>Bir sonraki <em>yolculuk.</em></h2></div><a class="text-link" href="#geziler">Tüm geziler <span aria-hidden="true">↗</span></a></div><div class="filter" id="trip-filters" aria-label="Gezi destinasyon filtresi" hidden></div><div class="trip-grid" id="trip-results" hidden></div><div class="empty" id="trip-empty"><p>Yeni seyahatlerimizin tarihleri ve programları kesinleştiğinde burada paylaşacağız.</p><a class="text-link" href="#kesfet">Destinasyonları keşfet <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="section" id="geziler"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Yaklaşan geziler</div><h2>Bir sonraki <em>yolculuk.</em></h2></div><a class="text-link" href="#geziler">Tüm geziler <span aria-hidden="true">↗</span></a></div><div class="filter" id="trip-filters" aria-label="Gezi destinasyon filtresi" hidden></div><div class="trip-calendar" id="trip-results" hidden></div><div class="empty" id="trip-empty"><p>Yeni seyahatlerimizin tarihleri ve programları kesinleştiğinde burada paylaşacağız.</p><a class="text-link" href="#kesfet">Destinasyonları keşfet <span aria-hidden="true">↗</span></a></div></div></section>
 <section class="section philosophy"><svg class="route-art" aria-hidden="true" viewBox="0 0 650 380" fill="none"><path d="M-20 280 C180 160 140 410 330 270S100 20 470 130L540 70" stroke="#2b2388" stroke-width="2" stroke-dasharray="8 10"/><path d="m490 91 88-38-35 82-12-39z" fill="#2b2388"/><path d="m531 96 47-43-57 37z" fill="#787cff"/></svg><div class="wrap"><div><div class="eyebrow">Seyahat felsefemiz</div><h2>Bir yeri görmek başka,<br><em>yaşamak başka.</em></h2><p>GoDiGo sadece bir yere gitmek değil, o yolculuğu gerçekten yaşamaktır.</p></div><div class="principles"><div class="principle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><h3>Küçük seyahat grupları</h3><p>Birlikte keşfetmeye ve paylaşmaya alan açan butik gruplar.</p></div><div class="principle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h8a4 4 0 0 0 0-8H8a4 4 0 1 1 0-8h8"/></svg><h3>Her geziye özel rota</h3><p>Hazır programlar yerine özenle tasarlanan yolculuklar.</p></div><div class="principle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><h3>Doğru zaman</h3><p>Her destinasyonun en anlamlı mevsimini düşünerek yapılan planlama.</p></div><div class="principle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M4 10h16v10H4zM9 20v-7h6v7"/></svg><h3>Yerel deneyimler</h3><p>Kültüre, gündelik yaşama ve gastronomiye yakından bakmak.</p></div></div></div></section>
 <section class="section" id="kesfet"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Destinasyonlar</div><h2>Dünyanın <em>renkleri.</em></h2></div><p>Seyahat fotoğraflarından ilham al, yeni yerler keşfet.</p></div><div class="dest-grid"><a class="dest-card trip-dest" href="#gezi-milano-isvicre-torino-ocak-2027" data-trip-link="milano-isvicre-torino-ocak-2027"><div class="photo"><img src="assets/milano-isvicre-cover.webp" alt="GoDiGo Milano, Torino ve İsviçre turu tanıtım görseli" loading="lazy" decoding="async"></div><div class="caption"><div><h3>Milano &amp; İsviçre</h3><span>15–19 Ocak 2027 · Milano, Foxtown, Torino, Serravalle</span></div><span class="arrow" aria-hidden="true">↗</span></div></a><a class="dest-card" href="#japonya"><div class="photo"><img src="assets/japan-temple.webp" alt="Japonya’da gece ışıklarıyla aydınlanan tapınak" loading="lazy" decoding="async"></div><div class="caption"><div><h3>Japonya</h3><span>Kültür, mimari ve keşif</span></div><span class="arrow" aria-hidden="true">↗</span></div></a><a class="dest-card" href="#amalfi"><div class="photo"><img src="assets/amalfi.webp" alt="Amalfi kıyılarındaki renkli yamaç evleri ve deniz" loading="lazy" decoding="async"></div><div class="caption"><div><h3>Amalfi Kıyıları</h3><span>Akdeniz’in renkleri ve küçük detaylar</span></div><span class="arrow" aria-hidden="true">↗</span></div></a></div><div class="theme-strip" id="temalar"><article><h3>Gastronomi</h3><p>Yerel tatlar ve sofralar.</p></article><article><h3>Kültür</h3><p>Mimari, gelenekler ve gündelik yaşam.</p></article><article><h3>Doğa</h3><p>Manzaralar ve keşfedilecek yollar.</p></article><article><h3>Fotoğraf</h3><p>Küçük detaylar, büyük anılar.</p></article></div><div class="destination-archive"><details id="japonya"><summary>Japonya fotoğraf günlüğü</summary><div class="gallery"><button data-zoom type="button" aria-label="Japonya’da gece aydınlatılan tapınak — büyüt"><img src="assets/japan-temple.webp" alt="Japonya’da gece aydınlatılan tapınak" loading="lazy" decoding="async"></button><button data-zoom type="button" aria-label="Kırmızı Japon tapınak feneri — büyüt"><img src="assets/japan-lantern.webp" alt="Kırmızı Japon tapınak feneri" loading="lazy" decoding="async"></button><button data-zoom type="button" aria-label="Geleneksel kıyafetli portre — büyüt"><img src="assets/japan-portrait.webp" alt="Geleneksel kıyafetli portre" loading="lazy" decoding="async"></button></div></details><details id="amalfi"><summary>Amalfi fotoğraf günlüğü</summary><div class="gallery"><button data-zoom type="button" aria-label="Amalfi kıyıları — büyüt"><img src="assets/amalfi.webp" alt="Amalfi kıyıları" loading="lazy" decoding="async"></button><button data-zoom type="button" aria-label="Amalfi kıyılarında yön levhaları — büyüt"><img src="assets/amalfi-road.webp" alt="Amalfi kıyılarında yön levhaları" loading="lazy" decoding="async"></button><button data-zoom type="button" aria-label="Limon ağacı ve deniz manzarası — büyüt"><img src="assets/amalfi-terrace.webp" alt="Limon ağacı ve deniz manzarası" loading="lazy" decoding="async"></button></div></details></div></div></section>
 <section id="hakkimizda" class="section" style="background:white"><div class="wrap"><div class="founder"><div class="photo"><img src="assets/cigdem.webp" alt="GoDiGo kurucusu Çiğdem Ayyıldız, fotoğraf makinesiyle" loading="lazy" decoding="async"></div><div class="bio"><div class="eyebrow">Kurucumuz</div><h2>Çiğdem Ayyıldız</h2><p>İstanbul Teknik Üniversitesi Endüstri Mühendisliği mezunu olan Çiğdem Ayyıldız, uzun yıllar uluslararası satış ve pazarlama alanında çalıştı. Seyahat planlama, fotoğrafçılık ve drone fotoğrafçılığına olan ilgisi, dünyayı keşfetme biçiminin önemli bir parçası oldu. Fotoğraflarından biri 2020 yılında Sony tarafından düzenlenen bir yarışmada ödül aldı.</p><p>GoDiGo, kendi seyahat deneyimlerini başkalarıyla paylaşma isteğinden doğdu. Çiğdem Hanım rotaları tasarlıyor ve katılımcılarla bizzat yolculuğa çıkıyor.</p><blockquote class="quote">“Yıllarca sadece kendim için kurduğum bir sofra vardı. Şimdi masayı büyüttüm. Bir sandalye de senin için hazır.”</blockquote><a class="text-link" href="#hikayemiz">Hikâyemizi keşfet <span aria-hidden="true">↗</span></a></div></div></div></section><section class="story-inline" id="hikayemiz"><div class="wrap article-copy"><h2>GoDiGo’nun <em>hikâyesi.</em></h2><p>GoDiGo, yıllardır kendi seyahatlerimi planlarken duyduğum tek bir cümleden doğdu: “Bir dahaki sefere bizi de götür.”</p><div id="founder-story"></div><p class="signature">Çiğdem Ayyıldız · GoDiGo Kurucusu</p></div></section>
@@ -136,6 +138,381 @@
         }
       ],
       "approved": true
+    },
+    {
+      "slug": "lapland-subat-2027",
+      "name": "Lapland",
+      "destination": "Finlandiya",
+      "dateStart": "2027-02-02",
+      "dateEnd": "2027-02-06",
+      "duration": "5 gün / 4 gece",
+      "capacity": null,
+      "price": null,
+      "description": "Karlarla kaplı ormanlar, cam iglolarda konaklama ve Kuzey Kutup Dairesi’nde kış keşfi.",
+      "cover": "route-lapland-cover.webp",
+      "route": "İstanbul → Kittilä → Levi → Rovaniemi → İstanbul",
+      "accommodation": "Levi’de 2 gece iglo, Rovaniemi’de 2 gece Santa Claus Hotel.",
+      "program": [
+        {
+          "title": "2 Şubat · Kittilä & Levi",
+          "description": "Kittilä’ya varış ve özel transferle Levi’deki iglo konaklamasına geçiş. Hava koşulları elverirse kuzey ışıkları gözlemi."
+        },
+        {
+          "title": "3 Şubat · Ren geyiği safarisi",
+          "description": "Ren geyiği safarisi ve Sámi kültürünü keşif. Kuzey ışıkları için hava koşullarına bağlı gözlem imkânı."
+        },
+        {
+          "title": "4 Şubat · Husky safarisi & Rovaniemi",
+          "description": "Açık hava jakuzisi, buz pateni ve barbekü imkânları; husky safarisi sonrası Rovaniemi’ye geçiş."
+        },
+        {
+          "title": "5 Şubat · Kuzey Kutup Dairesi",
+          "description": "Arctic Snow Hotel’de buz heykelleri ve igloları görme seçeneği (ücrete dahil değil); Santa Claus Village ziyareti için transfer."
+        },
+        {
+          "title": "6 Şubat · Dönüş",
+          "description": "Kahvaltı, şehirde serbest zaman, otelden çıkış ve havalimanına transfer; İstanbul’a dönüş."
+        }
+      ],
+      "experiences": [
+        "Cam iglolar",
+        "Ren geyiği ve husky safarileri",
+        "Sámi kültürü",
+        "Kuzey ışıklarını gözlemleme olanağı (hava koşullarına bağlı)"
+      ],
+      "included": [
+        "4 gece kahvaltılı konaklama",
+        "Özel araçla ulaşım",
+        "Husky ve ren geyiği safarileri",
+        "Santa Claus Village transferi ve havaalanı transferleri",
+        "Rehberlik",
+        "Seyahat sağlık sigortası"
+      ],
+      "excluded": [
+        "Uçak bileti ve vize",
+        "Öğle ve akşam yemekleri",
+        "Aurora Hunt ve Arctic Snow Hotel",
+        "Kişisel harcamalar, telefon/internet ve ekstra ulaşım"
+      ],
+      "gallery": [
+        {
+          "src": "route-lapland-cover.webp",
+          "alt": "Lapland kış manzaraları ve kuzey ışıkları"
+        },
+        {
+          "src": "route-lapland-aurora.webp",
+          "alt": "Yeşil kuzey ışıkları"
+        },
+        {
+          "src": "route-lapland-reindeer.webp",
+          "alt": "Karlar arasında ren geyiği ve kızak"
+        },
+        {
+          "src": "route-lapland-snow.webp",
+          "alt": "Lapland karla kaplı ormanları"
+        }
+      ],
+      "approved": true
+    },
+    {
+      "slug": "bali-mart-2027",
+      "name": "Bali",
+      "destination": "Endonezya",
+      "dateStart": "2027-03-04",
+      "dateEnd": "2027-03-10",
+      "duration": "8 gün / 6 gece",
+      "capacity": null,
+      "price": null,
+      "description": "Tropik doğa, pirinç terasları, tapınaklar ve Bali’nin kültürel ritüelleriyle adayı keşfet.",
+      "cover": "route-bali-cover.webp",
+      "route": "Denpasar → Uluwatu → Ubud → Kuta → Denpasar",
+      "accommodation": "Tanıtım programında seçilmiş 4 ve 5 yıldızlı oteller; Uluwatu, Ubud ve Kuta bölgelerinde konaklama.",
+      "program": [
+        {
+          "title": "4 Mart · Bali’ye varış",
+          "description": "Denpasar’a varış, otele transfer ve dinlenme."
+        },
+        {
+          "title": "5 Mart · Uluwatu",
+          "description": "Garuda Wisnu Kencana, Melasti Plajı, Sundays Beach Club, Uluwatu Tapınağı ve Kecak dansı."
+        },
+        {
+          "title": "6 Mart · Ubud",
+          "description": "Ubud’a geçiş, Monkey Forest, Ubud Sarayı ve geleneksel dans."
+        },
+        {
+          "title": "7 Mart · Bali kültürü",
+          "description": "Taman Beji Griya, Goa Gajah, Tirta Empul, pirinç terasları ve kahve deneyimi. Profesyonel fotoğraf çekimi isteğe bağlı. Program taslağındaki Ogoh-Ogoh etkinliği yerel takvime bağlıdır."
+        },
+        {
+          "title": "8 Mart · Dinlenme",
+          "description": "Resortta dinlenme, doğa ve havuz zamanı. Nyepi sessizlik günü deneyimi, yerel takvim ve güncel program teyidine bağlıdır."
+        },
+        {
+          "title": "9 Mart · Bali’nin manzaraları",
+          "description": "Ulun Danu Beratan Tapınağı, Handara Gate, Jatiluwih pirinç terasları, kahve deneyimi, Kuta’ya geçiş ve veda."
+        },
+        {
+          "title": "10 Mart · Tanah Lot & dönüş",
+          "description": "Otelden çıkış, isteğe bağlı spa, alışveriş ve plaj zamanı; Tanah Lot ve havalimanına transfer."
+        }
+      ],
+      "experiences": [
+        "Tapınaklar ve geleneksel danslar",
+        "Pirinç terasları ve tropik şelaleler",
+        "Yerel kültür ve kahve deneyimi",
+        "Deniz ve resort zamanı"
+      ],
+      "included": [],
+      "excluded": [],
+      "gallery": [
+        {
+          "src": "route-bali-cover.webp",
+          "alt": "Bali tropik doğası ve taş köprü"
+        },
+        {
+          "src": "route-bali-temple.webp",
+          "alt": "Bali göl kıyısında tapınak"
+        },
+        {
+          "src": "route-bali-waterfall.webp",
+          "alt": "Tropik şelale"
+        },
+        {
+          "src": "route-bali-rice.webp",
+          "alt": "Bali pirinç terasları"
+        }
+      ],
+      "approved": true,
+      "note": "Tanıtım dosyasında uçuşlarla birlikte süre 8 gün / 6 gece olarak belirtilmiştir; yerel program 4–10 Mart. Kültürel etkinliklerin tarihleri yerel takvime göre teyit edilecektir."
+    },
+    {
+      "slug": "amalfi-mayis-2026",
+      "name": "Amalfi Kıyıları",
+      "destination": "İtalya",
+      "dateStart": "2026-05-15",
+      "dateEnd": "2026-05-19",
+      "duration": "5 gün / 4 gece",
+      "capacity": null,
+      "price": null,
+      "description": "Amalfi’nin limon kokulu sokaklarından Positano’ya, Capri’nin deniz manzaralarından Napoli’ye Akdeniz keşfi.",
+      "cover": "route-amalfi-cover.webp",
+      "route": "İstanbul → Napoli → Amalfi → Positano → Capri → Salerno → Napoli → İstanbul",
+      "accommodation": "Merkezi konumda 4 yıldızlı oteller.",
+      "program": [
+        {
+          "title": "15 Mayıs · Amalfi",
+          "description": "Napoli’ye varış, feribotla Amalfi. Piazza Flavio Gioia, Duomo di Sant’Andrea, Chiostro del Paradiso, Via Lorenzo d’Amalfi ve sahil."
+        },
+        {
+          "title": "16 Mayıs · Positano",
+          "description": "Spiaggia Grande ve Fornillo plajları, Santa Maria Assunta, butik dükkânlar ve gün batımı."
+        },
+        {
+          "title": "17 Mayıs · Capri",
+          "description": "Marina Grande, fünikülerle Piazzetta, Augustus Bahçeleri, Via Krupp ve Faraglioni. Hava koşullarına bağlı tekneyle Grotta Azzurra; isteğe bağlı Monte Solaro."
+        },
+        {
+          "title": "18 Mayıs · Salerno",
+          "description": "Feribotla Salerno, eski şehir, katedral, Lungomare Trieste ve Arechi Kalesi; trenle Napoli’ye geçiş."
+        },
+        {
+          "title": "19 Mayıs · Napoli",
+          "description": "Kraliyet Sarayı çevresi, San Carlo Tiyatrosu, San Francesco di Paola ve serbest zaman; havalimanına transfer."
+        }
+      ],
+      "experiences": [
+        "Amalfi kıyı kasabaları",
+        "Capri ve deniz keşfi",
+        "Yerel tatlar",
+        "Napoli ve Salerno’nun kültürel mirası"
+      ],
+      "included": [
+        "4 gece kahvaltılı konaklama",
+        "Özel araç, tren ve feribot ulaşımı",
+        "Havaalanı transferleri",
+        "Rehberlik ve seyahat sağlık sigortası"
+      ],
+      "excluded": [
+        "Gidiş-dönüş uçak bileti ve Schengen vizesi",
+        "Öğle ve akşam yemekleri",
+        "Capri telesiyeji",
+        "Kişisel harcamalar, telefon/internet ve ekstra ulaşım"
+      ],
+      "gallery": [
+        {
+          "src": "route-amalfi-cover.webp",
+          "alt": "Positano kıyısındaki renkli evler"
+        },
+        {
+          "src": "route-amalfi-terrace.webp",
+          "alt": "Amalfi kıyısına bakan teras"
+        },
+        {
+          "src": "route-amalfi-capri.webp",
+          "alt": "Capri Faraglioni kayalıkları"
+        },
+        {
+          "src": "route-amalfi-napoli.webp",
+          "alt": "Napoli şehir ve deniz manzarası"
+        }
+      ],
+      "approved": true
+    },
+    {
+      "slug": "swiss-bernina-mayis-2026",
+      "name": "Swiss Peaks · Bernina Express",
+      "destination": "İsviçre",
+      "dateStart": "2026-05-15",
+      "dateEnd": "2026-05-19",
+      "duration": "5 gün / 4 gece",
+      "capacity": null,
+      "price": null,
+      "description": "Panoramik trenler, göller, Alp köyleri ve dağ zirveleri arasında İsviçre’nin doğasına yolculuk.",
+      "cover": "route-swiss-cover.webp",
+      "route": "Zürih → Kerns → Brienz → Lauterbrunnen → Quarten → Chur → St. Moritz → Stans → Luzern → Zürih",
+      "accommodation": "Kerns, Quarten ve Stans/Luzern bölgelerinde otel konaklaması.",
+      "program": [
+        {
+          "title": "15 Mayıs · Zürih & Kerns",
+          "description": "Zürih’e varış, Lindt Home of Chocolate ve Stein am Rhein; Kerns’e geçiş."
+        },
+        {
+          "title": "16 Mayıs · Brienz & Lauterbrunnen",
+          "description": "Giessbach Şelalesi, füniküler, Brienz Gölü tekne yolculuğu, Iseltwald, Lauterbrunnen, Stechelberg–Mürren–Birg ve Staubbach Şelalesi; Quarten."
+        },
+        {
+          "title": "17 Mayıs · Bernina Express",
+          "description": "Chur’dan panoramik Bernina Express ile St. Moritz’e yolculuk ve Chur’a dönüş; Stans/Luzern’e geçiş."
+        },
+        {
+          "title": "18 Mayıs · Stanserhorn & Luzern",
+          "description": "Stanserhorn Cabrio, Unterschächen, Staubifall, Luzern Aslan Anıtı ve Kapellbrücke."
+        },
+        {
+          "title": "19 Mayıs · Kriens & dönüş",
+          "description": "Kriens çevresinde gondol ve dağ deneyimi, Luzern’den Zürih Havalimanı’na geçiş."
+        }
+      ],
+      "experiences": [
+        "Bernina Express panoramik tren yolculuğu",
+        "Alp köyleri ve şelaleler",
+        "Brienz Gölü tekne yolculuğu",
+        "Dağ teleferikleri"
+      ],
+      "included": [
+        "4 gece kahvaltılı konaklama",
+        "Programdaki otobüs, metro, tren ve Uber ulaşımı",
+        "Programdaki giriş ücretleri",
+        "Zürih Havalimanı transferi",
+        "Rehberlik ve seyahat sağlık sigortası"
+      ],
+      "excluded": [
+        "Uçak bileti ve vize",
+        "Öğle ve akşam yemekleri",
+        "Kişisel harcamalar, telefon/internet ve ekstra ulaşım"
+      ],
+      "gallery": [
+        {
+          "src": "route-swiss-cover.webp",
+          "alt": "Alplerde göl, teleferik ve tren manzarası"
+        },
+        {
+          "src": "route-swiss-valley.webp",
+          "alt": "İsviçre Alp vadisi"
+        },
+        {
+          "src": "route-swiss-bernina.webp",
+          "alt": "Alp viyadüğünden geçen tren"
+        },
+        {
+          "src": "route-swiss-alps.webp",
+          "alt": "İsviçre dağları ve tren"
+        }
+      ],
+      "approved": true
+    },
+    {
+      "slug": "japan-kasim-2026",
+      "name": "Japonya",
+      "destination": "Japonya",
+      "dateStart": "2026-11-22",
+      "dateEnd": "2026-11-30",
+      "duration": "10 gün / 8 gece",
+      "capacity": null,
+      "price": null,
+      "description": "Kyoto’nun tapınakları, sonbahar renkleri, Fuji manzaraları ve Tokyo’nun canlı şehir kültürü.",
+      "cover": "route-japan-cover.webp",
+      "route": "Osaka → Kyoto → Nara → Fuji → Gotemba → Tokyo",
+      "accommodation": "Şehir merkezi 4 yıldızlı oteller.",
+      "program": [
+        {
+          "title": "22 Kasım · Osaka & Kyoto",
+          "description": "Osaka’ya 18.55 varış ve Kyoto’ya transfer."
+        },
+        {
+          "title": "23 Kasım · Kyoto",
+          "description": "Fushimi Inari, Kiyomizu-dera, Gion pagodası, Nishiki Market; isteğe bağlı çay seremonisi."
+        },
+        {
+          "title": "24 Kasım · Kyoto",
+          "description": "Arashiyama Bambu Ormanı, Kimono Forest, Kinkaku-ji ve Nijo Kalesi."
+        },
+        {
+          "title": "25 Kasım · Nara & Fuji",
+          "description": "Nara Parkı ve Todai-ji, özel araçla Fuji bölgesindeki otele transfer."
+        },
+        {
+          "title": "26 Kasım · Gotemba",
+          "description": "Gotemba Premium Outlet, hava koşullarına göre Fuji manzaraları ve Tokyo’ya geçiş."
+        },
+        {
+          "title": "27 Kasım · Tokyo",
+          "description": "Hachiko, Shibuya, Moheji, isteğe bağlı Shibuya Sky, Ginza ve İmparatorluk Sarayı Bahçesi seçeneği."
+        },
+        {
+          "title": "28 Kasım · Tokyo",
+          "description": "İsteğe bağlı teamLab Planets, Sensoji Tapınağı ve Ginza."
+        },
+        {
+          "title": "29 Kasım · Tokyo",
+          "description": "Harajuku, Shinjuku, Godzilla, üç boyutlu kedi ekranı ve Ginza."
+        },
+        {
+          "title": "30 Kasım · Dönüş",
+          "description": "Otelden çıkış ve serbest zaman; Haneda Havalimanı’na transfer, 22.05 kalkış."
+        }
+      ],
+      "experiences": [
+        "Kyoto tapınakları ve geleneksel sokaklar",
+        "Nara Parkı",
+        "Fuji ve sonbahar renkleri",
+        "Tokyo’nun modern şehir yaşamı"
+      ],
+      "included": [],
+      "excluded": [
+        "Tanıtım programında ilave ücretli olarak işaretlenen çay seremonisi, Shibuya Sky, İmparatorluk Sarayı Bahçesi ve teamLab Planets"
+      ],
+      "gallery": [
+        {
+          "src": "route-japan-cover.webp",
+          "alt": "Kyoto geleneksel sokakları ve pagoda"
+        },
+        {
+          "src": "route-japan-nara.webp",
+          "alt": "Nara’da geyikler"
+        },
+        {
+          "src": "route-japan-temple.webp",
+          "alt": "Japonya’da ışıklandırılmış tapınak"
+        },
+        {
+          "src": "route-japan-fuji.webp",
+          "alt": "Fuji Dağı ve gün doğumu"
+        }
+      ],
+      "approved": true,
+      "note": "22–30 Kasım 2026 destinasyon programıdır. Tanıtımda toplam süre uçuşlarla birlikte 10 gün / 8 gece olarak verilmiştir."
     }
   ],
   "testimonials": []
@@ -166,12 +543,15 @@ const config=JSON.parse(document.getElementById('site-config').textContent);
 const validAsset=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(webp|jpg|jpeg|png|avif)$/i.test(v);
 const str=v=>typeof v==='string'&&v.trim().length>0;
 const date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
-const texts=v=>Array.isArray(v)&&v.length>0&&v.every(str);
+const texts=v=>Array.isArray(v)&&v.every(str);
 const isTrip=t=>!!t&&t.approved===true&&str(t.slug)&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.slug)&&[t.name,t.destination,t.duration,t.description].every(str)&&(t.price===null||str(t.price))&&date(t.dateStart)&&date(t.dateEnd)&&t.dateStart<=t.dateEnd&&(t.capacity===null||(Number.isInteger(t.capacity)&&t.capacity>0))&&validAsset(t.cover)&&Array.isArray(t.program)&&t.program.length>0&&t.program.every(d=>d&&str(d.title)&&str(d.description))&&[t.experiences,t.included,t.excluded].every(texts)&&Array.isArray(t.gallery)&&t.gallery.length>0&&t.gallery.every(g=>g&&validAsset(g.src)&&str(g.alt));
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((a,b)=>(a[b.type]=b.value,a),{});
 const todayIso=today.year+'-'+today.month+'-'+today.day;
 const seen=new Set();
-const trips=(Array.isArray(config.trips)?config.trips:[]).filter(t=>isTrip(t)&&t.dateEnd>=todayIso&&!seen.has(t.slug)&&seen.add(t.slug)).sort((a,b)=>a.dateStart.localeCompare(b.dateStart));
+const allTrips=(Array.isArray(config.trips)?config.trips:[]).filter(t=>isTrip(t)&&!seen.has(t.slug)&&seen.add(t.slug)).sort((a,b)=>a.dateStart.localeCompare(b.dateStart));
+const trips=allTrips.filter(t=>t.dateEnd>=todayIso);
+const pastTrips=allTrips.filter(t=>t.dateEnd<todayIso).reverse();
+const isPast=t=>t.dateEnd<todayIso;
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;return n;};
 const append=(node,...children)=>{node.append(...children);return node;};
@@ -186,13 +566,15 @@ function openTrip(t,trigger){
  tripTrigger=trigger||document.activeElement;
  const title=el('h2',t.name);title.id='trip-title';
  tripContent.replaceChildren(title,el('p',t.destination,'muted'),pic(t.cover,t.destination),listDetails(t),el('p',t.description));
+ if(isPast(t))tripContent.append(el('p','Geçmiş gezi programı · Yeni tarih henüz açıklanmadı.','route-notice'));
+ if(str(t.note))tripContent.append(el('p',t.note,'muted'));
  if(str(t.route))tripContent.append(el('h3','Seyahat rotası'),el('p',t.route,'trip-route'));
  if(str(t.accommodation))tripContent.append(el('h3','Konaklama'),el('p',t.accommodation));
  const prog=el('div',null,'faq');t.program.forEach((d,i)=>prog.append(append(el('details'),el('summary','Gün '+(i+1)+' — '+d.title),el('p',d.description))));
  tripContent.append(el('h3','Günlük seyahat programı'),prog);
- [['Deneyimler',t.experiences],['Dahil olan hizmetler',t.included],['Dahil olmayan hizmetler',t.excluded]].forEach(([head,items])=>tripContent.append(el('h3',head),append(el('ul'),...items.map(v=>el('li',v)))));
+ [['Deneyimler',t.experiences],['Dahil olan hizmetler',t.included],['Dahil olmayan hizmetler',t.excluded]].forEach(([head,items])=>tripContent.append(el('h3',head),items.length?append(el('ul'),...items.map(v=>el('li',v))):el('p','Tanıtım dosyasında ayrıntılandırılmamıştır.','muted')));
  tripContent.append(el('h3','Seyahat fotoğrafları'),append(el('div',null,'modal-gallery'),...t.gallery.map(g=>pic(g.src,g.alt))));
- const cta=el('button','Bu Yolculuğa Katıl ↗','button');cta.type='button';cta.addEventListener('click',()=>{if($('gezi').querySelector('option[value="'+t.slug+'"]'))$('gezi').value=t.slug;tripDialog.close();location.hash='rezervasyon';$('rezervasyon').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});tripContent.append(cta);
+ const cta=el('button',isPast(t)?'Yeni Tarihler Hakkında Bilgi Al ↗':'Bu Yolculuğa Katıl ↗','button');cta.type='button';cta.addEventListener('click',()=>{if($('gezi').querySelector('option[value="'+t.slug+'"]'))$('gezi').value=t.slug;tripDialog.close();location.hash='rezervasyon';$('rezervasyon').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});tripContent.append(cta);
  if(emailOk(config.contact?.email)){const mail=href('mailto:'+config.contact.email+'?subject='+encodeURIComponent(t.name+' | Gezi bilgisi talebi'),'Gezi hakkında e-posta gönder ↗','button outline');tripContent.append(mail);}
  if(str(config.contact?.phone)&&/^\+?[0-9]+$/.test(config.contact.phone)){tripContent.append(href('tel:'+config.contact.phone,'Telefonla bilgi al','button outline'));}
  tripDialog.showModal();tripDialog.querySelector('.dialog-head button').focus();
@@ -201,24 +583,39 @@ tripDialog.querySelector('.dialog-head button').addEventListener('click',()=>tri
 tripDialog.addEventListener('close',()=>tripTrigger?.focus());tripDialog.addEventListener('click',e=>{if(e.target===tripDialog)tripDialog.close()});
 const results=$('trip-results'), filters=$('trip-filters'), empty=$('trip-empty');
 let selected='all';
+const monthLabel=v=>new Intl.DateTimeFormat('tr-TR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(v+'-01'));
+function makeCard(t){
+ const card=el('article',null,'trip-card');card.id='gezi-'+t.slug;
+ const open=el('button','Gezi Programını İncele ↗','button outline');open.type='button';open.addEventListener('click',()=>openTrip(t,open));
+ return append(card,pic(t.cover,t.name+' — tanıtım dosyasından'),el('h3',t.name),el('p',t.destination,'muted'),listDetails(t),el('p',t.description),...(str(t.route)?[el('p',t.route,'trip-route')]:[]),el('br'),open);
+}
+function monthGroups(items){
+ const months=new Map();items.forEach(t=>{const k=t.dateStart.slice(0,7);if(!months.has(k))months.set(k,[]);months.get(k).push(t)});
+ return [...months].map(([key,items])=>append(el('section',null,'trip-month'),el('h3',monthLabel(key),'month-label'),append(el('div',null,'trip-grid'),...items.map(makeCard))));
+}
+let matchingFilter=t=>selected==='all'||t.destination===selected;
 function renderTrips(){
- const matching=trips.filter(t=>selected==='all'||t.destination===selected);
- results.replaceChildren(...matching.map(t=>{
-  const card=el('article',null,'trip-card');card.id='gezi-'+t.slug;
-  const open=el('button','Gezi Programını İncele ↗','button outline');open.type='button';open.addEventListener('click',()=>openTrip(t,open));
-  return append(card,pic(t.cover,t.name+' — gezi tanıtım görseli'),el('h3',t.name),el('p',t.destination,'muted'),listDetails(t),el('p',t.description),...(str(t.route)?[el('p',t.route,'trip-route')]:[]),el('br'),open);
- }));
- results.hidden=matching.length===0;empty.hidden=trips.length>0;
+ const future=trips.filter(matchingFilter),past=pastTrips.filter(matchingFilter);
+ results.replaceChildren(...monthGroups(future));
+ if(!future.length&&past.length)results.append(el('p','Bu destinasyon için yeni seyahat tarihi henüz açıklanmadı.','route-notice'));
+ if(past.length)results.append(append(el('section',null,'past-trips'),el('h2','Geçmiş gezi programları'),el('p','Önceki seyahat programlarından ilham al. Yeni tarihler kesinleştiğinde paylaşılacak.','muted'),...monthGroups(past)));
+ results.hidden=!(future.length||past.length);empty.hidden=!!(future.length||past.length);
  filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===selected)));
 }
-if(trips.length){
+const ordered=[...trips,...pastTrips];
+if(ordered.length){
  filters.hidden=false;
- const keys=['all',...new Set(trips.map(t=>t.destination))];
+ const keys=['all',...new Set(ordered.map(t=>t.destination))];
  keys.forEach(k=>{const b=el('button',k==='all'?'Tüm geziler':k);b.type='button';b.dataset.filter=k;b.addEventListener('click',()=>{selected=k;renderTrips()});filters.append(b)});
- trips.forEach(t=>{const option=el('option',t.name);option.value=t.slug;$('gezi').append(option)});
+ ordered.forEach(t=>{const option=el('option',t.name+(isPast(t)?' (yeni tarih talebi)':''));option.value=t.slug;$('gezi').append(option)});
+ const destinationGrid=document.querySelector('.dest-grid');
+ destinationGrid.replaceChildren(...ordered.map(t=>{
+  const a=href('#gezi-'+t.slug,null,'dest-card trip-dest');a.dataset.tripLink=t.slug;
+  return append(a,append(el('div',null,'photo'),pic(t.cover,t.name+' — destinasyon görseli')),append(el('div',null,'caption'),append(el('div'),el('h3',t.name),el('span',isPast(t)?'Geçmiş gezi programı':dateLabel(t.dateStart)+' – '+dateLabel(t.dateEnd))),el('span','↗','arrow')));
+ }));
 }
 renderTrips();
-document.querySelectorAll('[data-trip-link]').forEach(link=>link.addEventListener('click',e=>{const t=trips.find(t=>t.slug===link.dataset.tripLink);if(t){e.preventDefault();openTrip(t,link);}}));
+document.querySelectorAll('[data-trip-link]').forEach(link=>link.addEventListener('click',e=>{const t=allTrips.find(t=>t.slug===link.dataset.tripLink);if(t){e.preventDefault();openTrip(t,link);}}));
 if(Array.isArray(config.founder?.story)){config.founder.story.filter(str).forEach(p=>$('founder-story').append(el('p',p)))}
 /* Photo viewer, native dialog keyboard support and focus restoration. */
 const lightbox=$('lightbox');let lightboxTrigger;
